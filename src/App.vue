@@ -138,7 +138,7 @@
               <a-row :gutter="14" class="form-row">
                 <a-col :span="8">
                   <a-form-item label="模型路径 *" class="form-item">
-                    <a-input placeholder="请输入" class="form-input" v-model:value="modelPath">
+                    <a-input placeholder="请选择" class="form-input" v-model:value="modelPath" readonly>
                       <template #suffix>
                         <img src="/.figma/image/mncukdes-ysrojji.svg" class="input-icon" alt="folder" @click="openFilePicker('modelPath')" />
                       </template>
@@ -147,7 +147,7 @@
                 </a-col>
                 <a-col :span="8">
                   <a-form-item label="测试集路径 *" class="form-item">
-                    <a-input placeholder="请输入" class="form-input" v-model:value="testSetPath">
+                    <a-input placeholder="请选择" class="form-input" v-model:value="testSetPath" readonly>
                       <template #suffix>
                         <img src="/.figma/image/mncukdes-ysrojji.svg" class="input-icon" alt="folder" @click="openFilePicker('testSetPath')" />
                       </template>
@@ -156,7 +156,7 @@
                 </a-col>
                 <a-col :span="8">
                   <a-form-item label="结果输出路径 *" class="form-item">
-                    <a-input placeholder="请输入" class="form-input" v-model:value="outputPath">
+                    <a-input placeholder="请选择" class="form-input" v-model:value="outputPath" readonly>
                       <template #suffix>
                         <img src="/.figma/image/mncukdes-ysrojji.svg" class="input-icon" alt="folder" @click="openFilePicker('outputPath')" />
                       </template>
@@ -173,7 +173,7 @@
               <a-row :gutter="14" class="form-row">
                 <a-col :span="8">
                   <a-form-item label="目标板卡 *" class="form-item">
-                    <a-select placeholder="请输入" class="form-select">
+                    <a-select placeholder="请选择" class="form-select">
                       <template #suffixIcon>
                         <img src="/.figma/image/mncukdes-hkewydd.svg" class="select-icon" alt="dropdown" />
                       </template>
@@ -184,12 +184,12 @@
                 </a-col>
                 <a-col :span="8">
                   <a-form-item label="目标测试IP *" class="form-item">
-                    <a-input placeholder="请输入" class="form-input" />
+                    <a-input placeholder="请输入" class="form-input" allow-clear />
                   </a-form-item>
                 </a-col>
                 <a-col :span="8">
                   <a-form-item label="设备密码 *" class="form-item">
-                    <a-input-password placeholder="请输入" class="form-input" />
+                    <a-input-password placeholder="请输入" class="form-input" allow-clear />
                   </a-form-item>
                 </a-col>
               </a-row>
@@ -723,7 +723,7 @@ body {
 .settings-panel .ant-card-head {
   background: #1e202b !important;
   border-bottom: 1px solid #2a2f3c !important;
-  padding: 12px 0 0 0 !important;
+  padding: 0 !important;
   min-height: auto !important;
 }
 
@@ -738,7 +738,7 @@ body {
   justify-content: space-between;
   width: calc(100% - 40px);
   margin: 0 20px;
-  padding: 14px 0 20px 0;
+  padding: 15px 0 15px 0;
   border-bottom: 1px solid #2A2F3C;
 }
 
@@ -824,6 +824,15 @@ body {
   font-family: 'PingFang SC', sans-serif;
 }
 
+.form-input .ant-input-clear-icon {
+  color: #303D5D !important;
+  margin: 0 5px !important;
+}
+
+.form-input .ant-input-clear-icon:hover {
+  color: #4a5a7d !important;
+}
+
 .form-select {
   width: 100%;
 }
@@ -887,12 +896,14 @@ body {
 .ant-input-password-icon {
   color: #4E79D8 !important;
   font-size: 18px !important;
+  margin-left: 5px !important;
 }
 
 /* 按钮组 */
 .form-actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   gap: 12px;
   padding: 10px 0 0 0;
   margin-top: 0;
@@ -911,6 +922,7 @@ body {
   outline: none !important;
   transition: none !important;
   letter-spacing: 0 !important;
+  border-radius: 4px !important;
 }
 
 .btn-cancel span {
@@ -944,6 +956,7 @@ body {
   outline: none !important;
   transition: none !important;
   letter-spacing: 0 !important;
+  border-radius: 4px !important;
 }
 
 .btn-primary span {
