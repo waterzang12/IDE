@@ -1,0 +1,32 @@
+* {
+  box-sizing: border-box;
+}
+
+.instance {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 12px;
+  border-radius: 8px;
+  background: #202228;
+  padding: 8px 14px;
+  width: 124px;
+  height: 40px;
+  overflow: hidden;
+
+  .botPy {
+    flex-shrink: 0;
+    line-height: 24px;
+    letter-spacing: 0;
+    color: #bdc3d1;
+    font-family: Poppins, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .iconLineClose {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+}
